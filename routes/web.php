@@ -15,6 +15,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->name('login.store');
     });
 
+    Route::post('logout', [LoginController::class, 'destroy'])
+        ->middleware('auth')
+        ->name('logout');
+
     Route::middleware(['auth', 'admin'])->group(function () {
         Route::view('/', 'admin.landing')->name('home');
     });

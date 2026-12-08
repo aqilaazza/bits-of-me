@@ -67,6 +67,25 @@
             p + p {
                 margin-top: 0.75rem;
             }
+
+            .logout-form {
+                margin-top: 1.5rem;
+            }
+
+            .logout-button {
+                padding: 0.625rem 1rem;
+                border: 1px solid var(--border);
+                border-radius: 0.375rem;
+                background: transparent;
+                color: var(--text);
+                font: inherit;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            .logout-button:hover {
+                opacity: 0.8;
+            }
         </style>
     </head>
     <body>
@@ -74,6 +93,11 @@
             <h1>Admin area</h1>
             <p>You are signed in as {{ auth()->user()->name }}.</p>
             <p>The admin dashboard will be implemented in the next step.</p>
+
+            <form method="POST" action="{{ route('admin.logout') }}" class="logout-form">
+                @csrf
+                <button type="submit" class="logout-button">Log out</button>
+            </form>
         </main>
     </body>
 </html>
