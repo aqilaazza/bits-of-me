@@ -32,6 +32,48 @@ class DummyPortfolio
         ];
     }
 
+    public static function skillGroups(): array
+    {
+        return [
+            [
+                'label' => 'Core Discipline',
+                'category' => 'Business & System Analysis',
+                'description' => 'Structuring business workflows, eliciting user needs, and authoring clear technical specifications.',
+                'skills' => ['Business Process Analysis', 'Requirements Gathering', 'System Analysis', 'Business Requirements Documentation', 'UML and BPMN', 'User Requirement Analysis', 'System Documentation'],
+            ],
+            [
+                'label' => 'Decision Intelligence',
+                'category' => 'Data Analytics',
+                'description' => 'Transforming raw operational datasets into executive dashboards, forecasts, and actionable insights.',
+                'skills' => ['SQL', 'Python', 'Microsoft Excel', 'Power BI', 'Looker Studio', 'Data Visualization', 'Data Processing'],
+            ],
+            [
+                'label' => 'Engineering',
+                'category' => 'Programming & Development',
+                'description' => 'Developing web applications, internal business tools, and cross-platform mobile interfaces.',
+                'skills' => ['PHP', 'Java', 'JavaScript', 'HTML and CSS', 'Laravel', 'Flutter and Dart', 'Bootstrap'],
+            ],
+            [
+                'label' => 'Data Architecture',
+                'category' => 'Database & Integration',
+                'description' => 'Designing normalized schemas, orchestrating ETL pipelines, and connecting services via REST APIs.',
+                'skills' => ['MySQL', 'Firebase', 'REST API Integration', 'ETL', 'Database Management'],
+            ],
+            [
+                'label' => 'Daily Stack',
+                'category' => 'Tools & Technologies',
+                'description' => 'Platforms used for UI prototyping, version control, ETL orchestration, and software delivery.',
+                'skills' => ['Figma', 'GitHub', 'Visual Studio Code', 'Android Studio', 'Pentaho'],
+            ],
+            [
+                'label' => 'Collaboration',
+                'category' => 'Professional Skills',
+                'description' => 'Interpersonal and analytical habits that keep cross-functional teams aligned and deliverables accurate.',
+                'skills' => ['Analytical Thinking', 'Problem Solving', 'Communication', 'Team Collaboration', 'Adaptability', 'Attention to Detail'],
+            ],
+        ];
+    }
+
     public static function projects(): array
     {
         return [

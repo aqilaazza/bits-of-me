@@ -4,7 +4,7 @@
         'Home' => [route('home'), 'home'],
         'About' => [route('home').'#about', null],
         'Projects' => [route('projects'), 'projects*'],
-        'Skills' => [route('home').'#skills', null],
+        'Skills' => [route('skills'), 'skills'],
         'Experience' => [Route::has('experience') ? route('experience') : null, 'experience'],
         'Contact' => [Route::has('contact') ? route('contact') : '#contact', 'contact'],
     ];

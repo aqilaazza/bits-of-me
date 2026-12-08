@@ -16,6 +16,14 @@ class PortfolioController extends Controller
         ]);
     }
 
+    public function skills(): View
+    {
+        return view('skills', [
+            'profile' => DummyPortfolio::profile(),
+            'groups' => DummyPortfolio::skillGroups(),
+        ]);
+    }
+
     public function projects(): View
     {
         $projects = DummyPortfolio::projects();
