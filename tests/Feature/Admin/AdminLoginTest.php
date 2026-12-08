@@ -92,6 +92,17 @@ class AdminLoginTest extends TestCase
             ->assertSee($admin->name);
     }
 
+    public function test_admin_landing_page_is_not_cached(): void
+    {
+        $admin = $this->createAdmin();
+
+        $response = $this->actingAs($admin)->get(route('admin.home'));
+
+        $response->assertOk();
+        $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
+        $response->assertHeader('Pragma', 'no-cache');
+    }
+
     private function createAdmin(): User
     {
         $admin = User::factory()->create();
