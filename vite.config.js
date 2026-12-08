@@ -9,9 +9,10 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
+                bunny('Instrument Sans', { weights: [400, 500, 600] }),
+                bunny('Playfair Display', { weights: [500], styles: ['normal', 'italic'] }),
+                bunny('DM Sans', { weights: [400, 500, 600] }),
+                bunny('Spline Sans Mono', { weights: [400] }),
             ],
         }),
         tailwindcss(),
