@@ -102,18 +102,11 @@
         <div class="{{ $wrap }}">
             <p class="{{ $eyebrow }}">Selected Work</p>
             <h2 class="{{ $heading }} mt-2">Featured Case Studies</h2>
+            <a href="{{ route('projects') }}" class="mt-3 inline-block text-sm font-medium hover:underline">View All Projects →</a>
 
             <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($projects as $project)
-                    <article class="flex flex-col overflow-hidden rounded-lg border border-line bg-white">
-                        <x-portfolio.image :src="$project['thumbnail']" :alt="$project['title']" class="h-48 w-full border-b border-line" />
-                        <div class="flex-1 p-6">
-                            <p class="font-mono text-xs uppercase text-brown-soft">{{ $project['category'] }}</p>
-                            <h3 class="mt-1 font-display text-2xl font-medium leading-8">{{ $project['title'] }}</h3>
-                            <p class="mt-3 text-sm leading-[22px] text-muted">{{ $project['short_description'] }}</p>
-                        </div>
-                        <div class="border-t border-line bg-cream px-6 py-4 font-mono text-xs text-muted">{{ $project['tools'] }}</div>
-                    </article>
+                    <x-portfolio.project-card :project="$project" />
                 @endforeach
             </div>
         </div>

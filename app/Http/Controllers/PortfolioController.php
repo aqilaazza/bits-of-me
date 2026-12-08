@@ -15,4 +15,27 @@ class PortfolioController extends Controller
             'projects' => DummyPortfolio::featuredProjects(),
         ]);
     }
+
+    public function projects(): View
+    {
+        $projects = DummyPortfolio::projects();
+
+        return view('projects', [
+            'profile' => DummyPortfolio::profile(),
+            'projects' => $projects,
+            'categories' => array_unique(array_column($projects, 'category')),
+        ]);
+    }
+
+    public function project(string $slug): View
+    {
+        $project = collect(DummyPortfolio::projects())->firstWhere('slug', $slug);
+
+        abort_if($project === null, 404);
+
+        return view('project-detail', [
+            'profile' => DummyPortfolio::profile(),
+            'project' => $project,
+        ]);
+    }
 }

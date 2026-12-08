@@ -1,12 +1,12 @@
 @php
-    // Menu tanpa halaman (Experience) otomatis aktif setelah route-nya dibuat.
+    // Experience otomatis aktif setelah route-nya dibuat.
     $links = [
-        'Home' => route('home'),
-        'About' => route('home').'#about',
-        'Projects' => route('home').'#projects',
-        'Skills' => route('home').'#skills',
-        'Experience' => Route::has('experience') ? route('experience') : null,
-        'Contact' => Route::has('contact') ? route('contact') : '#contact',
+        'Home' => [route('home'), 'home'],
+        'About' => [route('home').'#about', null],
+        'Projects' => [route('projects'), 'projects*'],
+        'Skills' => [route('home').'#skills', null],
+        'Experience' => [Route::has('experience') ? route('experience') : null, 'experience'],
+        'Contact' => [Route::has('contact') ? route('contact') : '#contact', 'contact'],
     ];
 
     $adminUrl = auth()->user()?->is_admin ? route('admin.home') : route('admin.login');
@@ -23,10 +23,10 @@
 
         <nav id="main-menu" data-menu aria-label="Primary"
              class="absolute inset-x-0 top-20 hidden flex-col gap-4 border-b border-line bg-white p-5 lg:static lg:flex lg:flex-row lg:items-center lg:gap-8 lg:border-0 lg:p-0">
-            @foreach ($links as $label => $url)
+            @foreach ($links as $label => [$url, $pattern])
                 @if ($url)
                     <a href="{{ $url }}"
-                       class="w-fit border-b-2 pb-1 text-sm font-medium transition-colors hover:text-brown {{ $label === 'Home' && request()->routeIs('home') ? 'border-brown text-brown' : 'border-transparent text-muted' }}">
+                       class="w-fit border-b-2 pb-1 text-sm font-medium transition-colors hover:text-brown {{ $pattern && request()->routeIs($pattern) ? 'border-brown text-brown' : 'border-transparent text-muted' }}">
                         {{ $label }}
                     </a>
                 @else
@@ -38,7 +38,7 @@
         </nav>
 
         <a href="{{ $adminUrl }}" class="hidden items-center gap-1.5 rounded-full border border-line px-4 py-2 text-xs font-medium hover:bg-cream lg:flex">
-            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
             </svg>
             Admin

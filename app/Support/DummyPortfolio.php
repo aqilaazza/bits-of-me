@@ -32,30 +32,64 @@ class DummyPortfolio
         ];
     }
 
-    public static function featuredProjects(): array
+    public static function projects(): array
     {
         return [
             [
-                'title' => 'Supply Chain Forecasting',
+                'title' => 'Supply Chain Demand Forecasting',
+                'slug' => 'supply-chain-forecasting',
                 'category' => 'Data Analytics',
-                'short_description' => 'Built a seasonal SKU forecasting model and Power BI executive monitor that reduced regional stockouts by 24%.',
+                'short_description' => 'Built an automated time-series forecasting pipeline and Power BI executive monitor across 14 regional warehouses, reducing stockouts by 24%.',
                 'thumbnail' => 'images/portfolio/project-supply-chain.png',
                 'tools' => 'SQL · Python · Power BI',
+                'is_featured' => true,
+                'detail' => [
+                    'heading' => 'Supply Chain Demand Forecasting & Inventory Optimization',
+                    'overview' => 'Transforming manual spreadsheet replenishment into an automated, data-driven forecasting workflow for a regional retail distributor.',
+                    'role' => 'Lead Business & Data Analyst',
+                    'timeline' => '14 Weeks (Q3 2026)',
+                    'impact' => '-24% Stockouts',
+                    'problem' => 'Planners relied on static 30-day moving averages across 14 warehouses, causing frequent stockouts on seasonal SKUs and excess holding costs on slow-moving inventory.',
+                    'objectives' => 'Establish a single source of truth from ERP sales logs, achieve ≥88% 4-week forecast accuracy on top-200 SKUs, and surface daily reorder alerts in Power BI.',
+                    'solution' => 'Mapped current-state replenishment in BPMN, cleaned 24 months of POS & warehouse transfers in SQL, and implemented a seasonal ARIMA + safety-stock model in Python.',
+                    'results' => 'Reduced regional stockouts by 24% within two quarters, cut weekly planner spreadsheet reconciliation time by 6.5 hours, and improved inventory turnover by 11%.',
+                ],
             ],
             [
-                'title' => 'ERP Procurement Workflow',
+                'title' => 'ERP Procurement Workflow Redesign',
+                'slug' => 'erp-procurement-workflow',
                 'category' => 'System Analysis',
-                'short_description' => 'Architected automated approval routing, ERD schema, and REST specifications cutting vendor onboarding from 9 days to 3.',
+                'short_description' => 'Designed BPMN 2.0 to-be workflows, normalized PostgreSQL schemas, and REST API contracts to cut vendor onboarding from 9 days to 3.',
                 'thumbnail' => 'images/portfolio/project-erp.png',
                 'tools' => 'BPMN · UML · PostgreSQL',
+                'is_featured' => true,
+                'detail' => null,
             ],
             [
-                'title' => 'SME Cashflow & Invoicing',
+                'title' => 'SME Cashflow & Invoicing Portal',
+                'slug' => 'sme-cashflow-invoicing',
                 'category' => 'Business Analysis',
-                'short_description' => 'Led user interviews, BRD authoring, and UAT validation for a multi-currency invoicing portal serving 420+ small businesses.',
+                'short_description' => 'Conducted 18 stakeholder interviews, authored the BRD & user stories, and coordinated UAT across 420+ small business accounts.',
                 'thumbnail' => 'images/portfolio/project-sme.png',
-                'tools' => 'Figma · Jira · React',
+                'tools' => 'Jira · Figma · UAT',
+                'is_featured' => true,
+                'detail' => null,
+            ],
+            [
+                'title' => 'Client Service & SLA Portal',
+                'slug' => 'client-service-sla-portal',
+                'category' => 'Application Development',
+                'short_description' => 'Developed a full-stack ticket triage and SLA tracking web application with role-based access and automated escalation alerts.',
+                'thumbnail' => 'images/portfolio/project-sla.png',
+                'tools' => 'TypeScript · Node.js · REST',
+                'is_featured' => false,
+                'detail' => null,
             ],
         ];
+    }
+
+    public static function featuredProjects(): array
+    {
+        return array_values(array_filter(self::projects(), fn (array $project) => $project['is_featured']));
     }
 }
