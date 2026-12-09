@@ -55,3 +55,26 @@ document.querySelectorAll('[data-repeater]').forEach((repeater) => {
         }
     });
 });
+
+// Dropdown kategori dengan opsi input manual ("Lainnya")
+document.querySelectorAll('[data-category-select]').forEach((select) => {
+    const wrapper = select.closest('label') ?? select.parentElement;
+    const input = wrapper?.querySelector('[data-category-input]');
+    if (!input) return;
+
+    const sync = (initial) => {
+        if (select.value === '__other') {
+            input.classList.remove('hidden');
+            if (!initial) {
+                input.value = '';
+                input.focus();
+            }
+        } else {
+            input.classList.add('hidden');
+            input.value = select.value;
+        }
+    };
+
+    select.addEventListener('change', () => sync(false));
+    sync(true);
+});

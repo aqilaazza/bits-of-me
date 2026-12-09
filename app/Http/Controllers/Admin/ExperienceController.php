@@ -32,6 +32,7 @@ class ExperienceController extends Controller
             'experience' => new Experience(['display_order' => 0]),
             'contributionsText' => '',
             'tagsText' => '',
+            'categories' => $this->categories(),
         ]);
     }
 
@@ -55,6 +56,7 @@ class ExperienceController extends Controller
             'experience' => $experience,
             'contributionsText' => implode("\n", $experience->contributions ?? []),
             'tagsText' => implode("\n", $experience->tags ?? []),
+            'categories' => $this->categories(),
         ]);
     }
 
@@ -80,6 +82,23 @@ class ExperienceController extends Controller
         return redirect()
             ->route('admin.experiences.index')
             ->with('status', 'Pengalaman berhasil dihapus.');
+    }
+
+    /**
+     * Build the list of category options for the form.
+     *
+     * @return list<string>
+     */
+    private function categories(): array
+    {
+        $existing = Experience::query()
+            ->whereNotNull('category')
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category')
+            ->all();
+
+        return array_values(array_unique(array_merge(Experience::CATEGORY_SUGGESTIONS, $existing)));
     }
 
     /**
