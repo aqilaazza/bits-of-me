@@ -121,7 +121,7 @@
                     Hi, I’m {{ $names[0] }}.<br>Business Information<br>Systems Specialist.
                 </h2>
                 <p class="max-w-xl text-base leading-[26px] text-muted">{{ $profile['biography'] }}</p>
-                <a href="#contact" class="{{ $button }} bg-brown text-white">Get in Touch</a>
+                <a href="{{ route('about') }}" class="{{ $button }} bg-brown text-white">Read My Full Story</a>
             </div>
 
             <div class="w-full max-w-[448px] rounded-lg border border-line bg-white p-3 lg:justify-self-end">

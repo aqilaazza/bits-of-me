@@ -203,6 +203,38 @@ class DummyPortfolio
         ];
     }
 
+    public static function about(): array
+    {
+        return [
+            'eyebrow' => 'A Little More About Me',
+            'paragraphs' => [
+                'I’m a Business Information Systems student drawn to the quiet craft of making complex things clear—connecting how an organization operates with the data and technology that support it.',
+                'My work sits between people and systems: listening to stakeholders, mapping processes, modeling data, and turning ideas into practical, well-documented solutions.',
+                'Whether I’m analyzing requirements, querying a dataset, or building a small web tool, I care about clarity, structure, and work that people can actually use.',
+            ],
+            'facts' => [
+                ['label' => 'Based in', 'value' => 'Indonesia'],
+                ['label' => 'Studying', 'value' => 'Information Systems'],
+                ['label' => 'Exploring', 'value' => 'Data & Systems Analysis'],
+            ],
+            'education' => [
+                'degree' => 'Bachelor of Information Systems',
+                'school' => 'Faculty of Computer Science & Business Systems (University Placeholder)',
+                'period' => '2022 – 2026 (Expected)',
+                'coursework' => ['Business Process Management', 'Systems Analysis & Design', 'Database Systems', 'Data Analytics', 'Enterprise Systems'],
+                'activities' => [
+                    'Active member of student organizations focused on capital markets and technology.',
+                    'Completed analytical and documentation projects in coursework and internships.',
+                ],
+            ],
+            'interests' => [
+                ['title' => 'Core Capabilities', 'text' => 'Business analysis, systems analysis, data analytics, and application development.'],
+                ['title' => 'Favorite Tools', 'text' => 'Figma, Power BI, SQL, Python, and Laravel for turning ideas into working things.'],
+                ['title' => 'Exploring Next', 'text' => 'Deeper data modeling, process automation, and clearer ways to tell stories with data.'],
+            ],
+        ];
+    }
+
     public static function projects(): array
     {
         return [

@@ -2,7 +2,7 @@
     // Experience otomatis aktif setelah route-nya dibuat.
     $links = [
         'Home' => [route('home'), 'home'],
-        'About' => [route('home').'#about', null],
+        'About' => [route('about'), 'about'],
         'Projects' => [route('projects'), 'projects*'],
         'Skills' => [route('skills'), 'skills'],
         'Experience' => [Route::has('experience') ? route('experience') : null, 'experience'],

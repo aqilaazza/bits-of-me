@@ -51,6 +51,23 @@ class PortfolioController extends Controller
         ]);
     }
 
+    public function about(): View
+    {
+        $experiences = collect(DummyPortfolio::experiences());
+
+        return view('about', [
+            'profile' => DummyPortfolio::profile(),
+            'about' => DummyPortfolio::about(),
+            'experiences' => $experiences->whereIn('category', ['Internship Experience', 'Organizational Experience', 'Leadership & Volunteering'])->values()->all(),
+            'milestones' => array_merge(array_slice(DummyPortfolio::awards(), 0, 2), [[
+                'badge' => 'Certification',
+                'year' => '2025',
+                'title' => DummyPortfolio::certifications()[1]['title'],
+                'description' => DummyPortfolio::certifications()[1]['issuer'],
+            ]]),
+        ]);
+    }
+
     public function projects(): View
     {
         $projects = DummyPortfolio::projects();
