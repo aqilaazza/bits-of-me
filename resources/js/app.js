@@ -27,3 +27,57 @@ filters.forEach((button) => {
         });
     });
 });
+
+// Form kontak (validasi frontend saja; belum mengirim ke server)
+const contactForm = document.querySelector('[data-contact-form]');
+
+if (contactForm) {
+    const status = contactForm.querySelector('[data-form-status]');
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const setError = (field, message) => {
+        const error = contactForm.querySelector(`[data-error-for="${field.name}"]`);
+        field.setAttribute('aria-invalid', String(Boolean(message)));
+        field.classList.toggle('border-red-700', Boolean(message));
+        if (error) {
+            error.textContent = message;
+        }
+    };
+
+    const validate = (field) => {
+        const value = field.value.trim();
+        let message = '';
+
+        if (field.required && !value) {
+            message = 'This field is required.';
+        } else if (field.type === 'email' && value && !emailPattern.test(value)) {
+            message = 'Please enter a valid email address.';
+        } else if (field.name === 'message' && value && value.length < 10) {
+            message = 'Message should be at least 10 characters.';
+        }
+
+        setError(field, message);
+
+        return message === '';
+    };
+
+    const fields = [...contactForm.querySelectorAll('input, textarea')];
+
+    fields.forEach((field) => field.addEventListener('blur', () => validate(field)));
+
+    contactForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const valid = fields.map(validate).every(Boolean);
+
+        if (!valid) {
+            fields.find((field) => field.getAttribute('aria-invalid') === 'true')?.focus();
+            status.textContent = '';
+            return;
+        }
+
+        // TODO (tahap backend): kirim ke server dan simpan ke tabel contact_messages.
+        status.textContent = 'Thank you! Your message is ready, but sending is not active yet.';
+        contactForm.reset();
+    });
+}

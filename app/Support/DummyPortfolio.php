@@ -13,6 +13,8 @@ class DummyPortfolio
             'biography' => 'With a foundation in Business Information Systems and hands-on experience across enterprise analysis and data modeling, I thrive at the intersection where business objectives meet clean technical execution.',
             'email' => 'hello@example.com',
             'location' => 'Indonesia',
+            // Format internasional tanpa +, spasi, atau tanda hubung (62 = Indonesia, tanpa 0 di depan).
+            'whatsapp' => '6281234567890',
             'profile_photo' => 'images/portfolio/hero-portrait.png',
             'cv_file' => 'files/cv.pdf',
             'social_links' => [
@@ -70,6 +72,73 @@ class DummyPortfolio
                 'category' => 'Professional Skills',
                 'description' => 'Interpersonal and analytical habits that keep cross-functional teams aligned and deliverables accurate.',
                 'skills' => ['Analytical Thinking', 'Problem Solving', 'Communication', 'Team Collaboration', 'Adaptability', 'Attention to Detail'],
+            ],
+        ];
+    }
+
+    public static function experiences(): array
+    {
+        return [
+            [
+                'title' => 'Information Systems & Operations Intern',
+                'organization' => 'PT PLN Nusantara Power UP Paiton',
+                'category' => 'Internship Experience',
+                'note' => 'Paiton, East Java',
+                'start_date' => '2025-06-01',
+                'end_date' => '2025-09-01',
+                'description' => 'Supported internal system documentation, operational data reporting, and workflow analysis within the power generation unit’s administrative and IT operations team.',
+                'contributions' => [
+                    'Documented as-is internal reporting workflows and identified bottlenecks in daily operational logs.',
+                    'Assisted in structuring SQL queries and Excel summary templates for weekly performance reviews.',
+                    'Collaborated with engineers and administrative staff to validate system requirement notes.',
+                ],
+                'tags' => ['System Documentation', 'SQL', 'Process Analysis'],
+                'image' => 'images/portfolio/experience-pln.png',
+            ],
+            [
+                'title' => 'Administrative & Public Relations Staff',
+                'organization' => 'KSPM CORE 2025',
+                'category' => 'Organizational Experience',
+                'start_date' => '2025-01-01',
+                'end_date' => '2025-12-01',
+                'description' => 'Managed organizational correspondence, external partner communications, and event publicity for the student capital market study group.',
+                'details' => 'More details coming soon.',
+            ],
+            [
+                'title' => 'Ignite Future Fest 2025',
+                'organization' => 'Presenter & Program Contributor · Campus Innovation Forum',
+                'category' => 'Public Speaking & Events',
+                'note' => 'Event & Stage Role',
+                'start_date' => '2025-10-01',
+                'end_date' => null,
+                'description' => 'Presented analytical insights on youth digital readiness and collaborated with the organizing committee to deliver a smooth, engaging main-stage program.',
+            ],
+            [
+                'title' => 'First-Place Essay Competition',
+                'organization' => 'UKM Penelitian & Penalaran (UKM P&P)',
+                'category' => 'Competitions & Awards',
+                'note' => '1st Place Winner',
+                'start_date' => '2024-01-01',
+                'end_date' => null,
+                'period' => '2024',
+                'description' => 'Awarded 1st Place for an analytical essay proposing practical digital information systems to improve transparency and decision-making in small-scale enterprises.',
+                'image' => 'images/portfolio/experience-award.png',
+            ],
+            [
+                'title' => 'Digital Literacy Volunteer Mentor',
+                'organization' => 'Community MSME Empowerment Program',
+                'category' => 'Leadership & Volunteering',
+                'start_date' => '2024-08-01',
+                'end_date' => '2024-11-01',
+                'description' => 'Guided local small business owners in adopting simple spreadsheet bookkeeping, digital inventory logs, and online payment tracking.',
+            ],
+            [
+                'title' => 'Data Analytics & Business Intelligence Bootcamp',
+                'organization' => 'Intensive Applied Analytics Program',
+                'category' => 'Professional Development',
+                'start_date' => '2025-03-01',
+                'end_date' => '2025-05-01',
+                'description' => 'Completed hands-on training in relational SQL querying, Python data cleaning, ETL concepts with Pentaho, and executive dashboard design in Power BI & Looker Studio.',
             ],
         ];
     }

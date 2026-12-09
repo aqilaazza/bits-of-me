@@ -24,6 +24,24 @@ class PortfolioController extends Controller
         ]);
     }
 
+    public function experience(): View
+    {
+        $experiences = DummyPortfolio::experiences();
+
+        return view('experience', [
+            'profile' => DummyPortfolio::profile(),
+            'experiences' => $experiences,
+            'categories' => array_unique(array_column($experiences, 'category')),
+        ]);
+    }
+
+    public function contact(): View
+    {
+        return view('contact', [
+            'profile' => DummyPortfolio::profile(),
+        ]);
+    }
+
     public function projects(): View
     {
         $projects = DummyPortfolio::projects();
