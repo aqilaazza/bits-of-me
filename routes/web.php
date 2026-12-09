@@ -1,6 +1,17 @@
 <?php
 
+use App\Http\Controllers\Admin\AwardController;
 use App\Http\Controllers\Admin\Auth\LoginController;
+use App\Http\Controllers\Admin\CertificationController;
+use App\Http\Controllers\Admin\ContactMessageController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EducationController;
+use App\Http\Controllers\Admin\ExperienceController;
+use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\SkillCategoryController;
+use App\Http\Controllers\Admin\SkillController;
+use App\Http\Controllers\Admin\WebsiteSettingController;
 use App\Http\Controllers\PortfolioController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +37,28 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->name('logout');
 
     Route::middleware(['auth', 'admin'])->group(function () {
-        Route::view('/', 'admin.landing')->name('home');
+        Route::get('/', [DashboardController::class, 'index'])->name('home');
+
+        Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
+
+        Route::resource('education', EducationController::class)->except('show');
+        Route::resource('experiences', ExperienceController::class)->except('show');
+        Route::resource('projects', ProjectController::class)->except('show');
+        Route::post('projects/{project}/images', [ProjectController::class, 'storeImage'])->name('projects.images.store');
+        Route::delete('projects/{project}/images/{image}', [ProjectController::class, 'destroyImage'])->name('projects.images.destroy');
+
+        Route::resource('skill-categories', SkillCategoryController::class)
+            ->parameters(['skill-categories' => 'skillCategory'])
+            ->except('show');
+        Route::resource('skills', SkillController::class)->except('show');
+
+        Route::resource('certifications', CertificationController::class)->except('show');
+        Route::resource('awards', AwardController::class)->except('show');
+
+        Route::resource('messages', ContactMessageController::class)->only(['index', 'show', 'update', 'destroy']);
+
+        Route::get('settings', [WebsiteSettingController::class, 'edit'])->name('settings.edit');
+        Route::put('settings', [WebsiteSettingController::class, 'update'])->name('settings.update');
     });
 });

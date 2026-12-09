@@ -12,8 +12,13 @@ use Illuminate\Database\Eloquent\Model;
     'profile_photo',
     'email',
     'location',
+    'whatsapp',
+    'availability',
     'cv_file',
     'social_links',
+    'about_paragraphs',
+    'about_facts',
+    'interests',
 ])]
 class Profile extends Model
 {
@@ -26,6 +31,9 @@ class Profile extends Model
     {
         return [
             'social_links' => 'array',
+            'about_paragraphs' => 'array',
+            'about_facts' => 'array',
+            'interests' => 'array',
         ];
     }
 }
