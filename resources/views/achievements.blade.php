@@ -48,11 +48,7 @@
                         </div>
 
                         <div class="border-t border-line bg-cream px-6 py-4">
-                            @if ($certificate['credential_url'])
-                                <a href="{{ $certificate['credential_url'] }}" target="_blank" rel="noopener" class="text-sm font-medium hover:underline">View Certificate ↗</a>
-                            @else
-                                <span class="text-sm font-medium text-muted/60" title="Link belum tersedia">View Certificate ↗</span>
-                            @endif
+                            <a href="{{ route('certificates.show', $certificate['id']) }}" class="text-sm font-medium hover:underline">View Certificate →</a>
                         </div>
                     </article>
                 @endforeach
