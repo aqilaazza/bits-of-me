@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Admin\AwardController;
 use App\Http\Controllers\Admin\Auth\LoginController;
+use App\Http\Controllers\Admin\AwardController;
 use App\Http\Controllers\Admin\CertificationController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -23,6 +23,9 @@ Route::get('skills', [PortfolioController::class, 'skills'])->name('skills');
 Route::get('experience', [PortfolioController::class, 'experience'])->name('experience');
 Route::get('achievements', [PortfolioController::class, 'achievements'])->name('achievements');
 Route::get('contact', [PortfolioController::class, 'contact'])->name('contact');
+Route::post('contact', [PortfolioController::class, 'submitContact'])
+    ->middleware('throttle:6,1')
+    ->name('contact.store');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {

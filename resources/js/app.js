@@ -65,7 +65,7 @@ if (contactForm) {
 
     fields.forEach((field) => field.addEventListener('blur', () => validate(field)));
 
-    contactForm.addEventListener('submit', (event) => {
+    contactForm.addEventListener('submit', async (event) => {
         event.preventDefault();
 
         const valid = fields.map(validate).every(Boolean);
@@ -76,8 +76,41 @@ if (contactForm) {
             return;
         }
 
-        // TODO (tahap backend): kirim ke server dan simpan ke tabel contact_messages.
-        status.textContent = 'Thank you! Your message is ready, but sending is not active yet.';
-        contactForm.reset();
+        const token = contactForm.querySelector('input[name="_token"]')?.value ?? '';
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+
+        if (submitButton) submitButton.disabled = true;
+        status.textContent = '';
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/json',
+                    'X-CSRF-TOKEN': token,
+                },
+                body: new FormData(contactForm),
+            });
+
+            const payload = await response.json().catch(() => ({}));
+
+            if (response.ok) {
+                status.textContent = payload.message ?? 'Terima kasih! Pesan Anda sudah terkirim.';
+                contactForm.reset();
+                fields.forEach((field) => setError(field, ''));
+            } else if (response.status === 422 && payload.errors) {
+                Object.entries(payload.errors).forEach(([name, messages]) => {
+                    const field = fields.find((item) => item.name === name);
+                    if (field) setError(field, messages[0]);
+                });
+                status.textContent = 'Periksa kembali data Anda.';
+            } else {
+                status.textContent = 'Maaf, pesan gagal dikirim. Silakan coba lagi.';
+            }
+        } catch (error) {
+            status.textContent = 'Maaf, terjadi kesalahan jaringan. Silakan coba lagi.';
+        } finally {
+            if (submitButton) submitButton.disabled = false;
+        }
     });
 }
