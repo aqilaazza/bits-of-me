@@ -25,9 +25,25 @@
                 <label class="{{ $label }}">Organisasi *
                     <input type="text" name="organization" value="{{ old('organization', $experience->organization) }}" required class="{{ $input }}">
                 </label>
-                <label class="{{ $label }}">Kategori *
-                    <input type="text" name="category" value="{{ old('category', $experience->category) }}" placeholder="mis. Internship Experience" required class="{{ $input }}">
-                </label>
+                @php
+                    $currentCategory = old('category', $experience->category);
+                    $isCustomCategory = $currentCategory !== null
+                        && $currentCategory !== ''
+                        && ! in_array($currentCategory, $categories, true);
+                @endphp
+                <div>
+                    <label class="{{ $label }}">Kategori *
+                        <select data-category-select class="{{ $input }}">
+                            <option value="">— Pilih kategori —</option>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category }}" @selected($currentCategory === $category)>{{ $category }}</option>
+                            @endforeach
+                            <option value="__other" @selected($isCustomCategory)>Lainnya (isi manual)</option>
+                        </select>
+                        <input type="text" name="category" data-category-input value="{{ $currentCategory }}"
+                               placeholder="Ketik kategori baru" class="{{ $input }} mt-2 {{ $isCustomCategory ? '' : 'hidden' }}">
+                    </label>
+                </div>
                 <label class="{{ $label }}">Lokasi / Catatan
                     <input type="text" name="location" value="{{ old('location', $experience->location) }}" class="{{ $input }}">
                 </label>
