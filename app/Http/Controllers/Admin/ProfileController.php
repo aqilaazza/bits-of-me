@@ -38,6 +38,7 @@ class ProfileController extends Controller
             'whatsapp' => ['nullable', 'string', 'max:30'],
             'availability' => ['nullable', 'string', 'max:255'],
             'profile_photo' => ['nullable', 'image', 'max:4096'],
+            'about_image' => ['nullable', 'image', 'max:4096'],
             'cv_file' => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:8192'],
             'social_links' => ['nullable', 'array'],
             'social_links.*.label' => ['nullable', 'string', 'max:100'],
@@ -98,6 +99,7 @@ class ProfileController extends Controller
         ]);
 
         $profile->profile_photo = $this->storeUpload($request->file('profile_photo'), 'profiles', $profile->profile_photo);
+        $profile->about_image = $this->storeUpload($request->file('about_image'), 'profiles/about', $profile->about_image);
         $profile->cv_file = $this->storeUpload($request->file('cv_file'), 'documents', $profile->cv_file);
         $profile->save();
 

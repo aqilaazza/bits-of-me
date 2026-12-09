@@ -23,6 +23,15 @@ class PortfolioTest extends TestCase
         }
     }
 
+    public function test_home_uses_the_provided_public_images(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('images/home/hero-background.jpeg', false)
+            ->assertSee('images/home/business-tech-1.jpeg', false)
+            ->assertSee('images/home/business-tech-2.jpeg', false);
+    }
+
     public function test_profile_data_is_shown_from_database(): void
     {
         Profile::query()->create([
