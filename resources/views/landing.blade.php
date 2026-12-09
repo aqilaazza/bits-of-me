@@ -40,8 +40,8 @@
 
             <figure class="rounded-lg border border-line bg-white p-4 sm:p-6">
                 <div class="relative h-[420px] overflow-hidden rounded">
-                    <x-portfolio.image src="images/portfolio/hero-backdrop.png" alt="" class="absolute inset-0 size-full" />
-                    <div class="absolute inset-0 flex flex-col items-center justify-center bg-[#1a120d]/35 font-display text-[44px] font-medium uppercase leading-[50px] tracking-wide text-white">
+                    <x-portfolio.image src="images/home/hero-background.jpeg" alt="" class="absolute inset-0 size-full" />
+                    <div class="absolute inset-0 flex flex-col items-center justify-center bg-brown/55 font-display text-[44px] font-medium uppercase leading-[50px] tracking-wide text-white">
                         <span class="pb-2">{{ $names[0] }}</span>
                         <div class="h-56 w-44 overflow-hidden rounded border-2 border-white">
                             <x-portfolio.image :src="$profile['profile_photo']" :alt="$profile['full_name']" class="size-full" />
@@ -70,10 +70,10 @@
         <div class="{{ $wrap }} grid items-center gap-12 lg:grid-cols-12">
             <div class="grid grid-cols-2 items-start gap-4 lg:col-span-5">
                 <div class="rounded-lg border border-line bg-white p-2 pb-8">
-                    <x-portfolio.image src="images/portfolio/interest-desk.png" alt="Desk with laptop and notebook" class="h-56 w-full rounded" />
+                    <x-portfolio.image src="images/home/business-tech-1.jpeg" alt="Desk with laptop and notebook" class="h-56 w-full rounded" />
                 </div>
                 <div class="mt-6 rounded-lg border border-line bg-white p-2">
-                    <x-portfolio.image src="images/portfolio/interest-tablet.png" alt="Analyzing business data on a tablet" class="h-56 w-full rounded" />
+                    <x-portfolio.image src="images/home/business-tech-2.jpeg" alt="Analyzing business data on a tablet" class="h-56 w-full rounded" />
                 </div>
             </div>
 
@@ -125,7 +125,7 @@
             </div>
 
             <div class="w-full max-w-[448px] rounded-lg border border-line bg-white p-3 lg:justify-self-end">
-                <x-portfolio.image src="images/portfolio/about.png" :alt="$profile['full_name'].' working at a desk'" class="h-72 w-full rounded" />
+                <x-portfolio.image :src="$profile['about_image']" :alt="$profile['full_name'].' working at a desk'" class="h-72 w-full rounded" />
             </div>
         </div>
     </section>

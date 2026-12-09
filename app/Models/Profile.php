@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
     'headline',
     'biography',
     'profile_photo',
+    'about_image',
     'email',
     'location',
     'whatsapp',

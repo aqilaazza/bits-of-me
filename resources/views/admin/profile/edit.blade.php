@@ -16,6 +16,11 @@
                 ? \Illuminate\Support\Facades\Storage::url($profile->profile_photo)
                 : asset($profile->profile_photo))
             : null;
+        $aboutUrl = $profile->about_image
+            ? (\Illuminate\Support\Facades\Storage::disk('public')->exists($profile->about_image)
+                ? \Illuminate\Support\Facades\Storage::url($profile->about_image)
+                : asset($profile->about_image))
+            : null;
         $cvUrl = $profile->cv_file
             ? (\Illuminate\Support\Facades\Storage::disk('public')->exists($profile->cv_file)
                 ? \Illuminate\Support\Facades\Storage::url($profile->cv_file)
@@ -72,6 +77,14 @@
                     </label>
                     @if ($cvUrl)
                         <a href="{{ $cvUrl }}" target="_blank" rel="noopener" class="mt-3 inline-block text-sm font-medium text-brown-soft hover:underline">Lihat CV saat ini ↗</a>
+                    @endif
+                </div>
+                <div>
+                    <label class="{{ $label }}">Foto About (bagian "Hi, I'm ...")
+                        <input type="file" name="about_image" accept="image/*" class="{{ $input }}">
+                    </label>
+                    @if ($aboutUrl)
+                        <img src="{{ $aboutUrl }}" alt="Foto about" class="mt-3 h-28 w-full max-w-[220px] rounded-md border border-line object-cover">
                     @endif
                 </div>
             </div>
