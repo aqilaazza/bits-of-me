@@ -10,6 +10,10 @@ use Illuminate\Database\Eloquent\Model;
     'organization',
     'category',
     'description',
+    'location',
+    'contributions',
+    'tags',
+    'details',
     'start_date',
     'end_date',
     'image',
@@ -27,6 +31,8 @@ class Experience extends Model
         return [
             'start_date' => 'date',
             'end_date' => 'date',
+            'contributions' => 'array',
+            'tags' => 'array',
             'display_order' => 'integer',
         ];
     }

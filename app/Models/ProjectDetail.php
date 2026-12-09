@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'project_id',
+    'heading',
+    'role',
+    'timeline',
+    'impact',
     'overview',
     'problem',
     'objectives',

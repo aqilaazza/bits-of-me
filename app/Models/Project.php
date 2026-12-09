@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'thumbnail',
     'project_url',
     'github_url',
+    'technologies',
     'status',
     'is_featured',
     'display_order',
@@ -46,6 +47,7 @@ class Project extends Model
     protected function casts(): array
     {
         return [
+            'technologies' => 'array',
             'is_featured' => 'boolean',
             'display_order' => 'integer',
         ];

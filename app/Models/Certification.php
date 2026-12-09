@@ -10,9 +10,13 @@ use Illuminate\Database\Eloquent\Model;
     'issuer',
     'category',
     'issue_date',
+    'expiry_date',
+    'credential_id',
     'credential_url',
+    'certificate_file',
     'image',
     'description',
+    'display_order',
 ])]
 class Certification extends Model
 {
@@ -25,6 +29,8 @@ class Certification extends Model
     {
         return [
             'issue_date' => 'date',
+            'expiry_date' => 'date',
+            'display_order' => 'integer',
         ];
     }
 }
