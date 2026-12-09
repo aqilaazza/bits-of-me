@@ -6,8 +6,8 @@
     <section class="border-b border-line bg-cream py-14">
         <div class="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
             <p class="font-mono text-xs uppercase tracking-[0.6px] text-brown-soft">Background &amp; Milestones</p>
-            <h1 class="mt-2 font-display text-[32px] font-medium leading-tight sm:text-[44px]">Experience &amp; Achievements</h1>
-            <p class="mt-2 max-w-2xl text-base leading-[26px] text-muted">A chronological record of internships, organizational leadership, public speaking engagements, academic awards, and professional development.</p>
+            <h1 class="mt-2 font-display text-[32px] font-medium leading-tight sm:text-[44px]">Experience</h1>
+            <p class="mt-2 max-w-2xl text-base leading-[26px] text-muted">A chronological record of internships, organizational experience, volunteering, and professional development.</p>
 
             <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Experience categories">
                 @foreach (array_merge(['all'], $categories) as $category)
@@ -27,7 +27,6 @@
                     @php
                         $format = fn ($date) => \Illuminate\Support\Carbon::parse($date)->format('M Y');
                         $period = $item['period'] ?? $format($item['start_date']).($item['end_date'] ? ' – '.$format($item['end_date']) : '');
-                        $isAward = $item['category'] === 'Competitions & Awards';
                     @endphp
 
                     <li class="relative" data-category="{{ $item['category'] }}">
@@ -36,7 +35,7 @@
                         <article class="rounded-lg border border-line p-6 sm:p-8">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="rounded-full px-2.5 py-0.5 text-[11px] font-medium {{ $isAward ? 'bg-[#e6f0e9] text-[#2f5e41]' : 'bg-[#f2ece5] text-brown' }}">{{ $item['category'] }}</span>
+                                    <span class="rounded-full px-2.5 py-0.5 text-[11px] font-medium bg-[#f2ece5] text-brown">{{ $item['category'] }}</span>
                                     @isset($item['note'])
                                         <span class="font-mono text-xs text-muted">{{ $item['note'] }}</span>
                                     @endisset

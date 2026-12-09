@@ -114,17 +114,6 @@ class DummyPortfolio
                 'description' => 'Presented analytical insights on youth digital readiness and collaborated with the organizing committee to deliver a smooth, engaging main-stage program.',
             ],
             [
-                'title' => 'First-Place Essay Competition',
-                'organization' => 'UKM Penelitian & Penalaran (UKM P&P)',
-                'category' => 'Competitions & Awards',
-                'note' => '1st Place Winner',
-                'start_date' => '2024-01-01',
-                'end_date' => null,
-                'period' => '2024',
-                'description' => 'Awarded 1st Place for an analytical essay proposing practical digital information systems to improve transparency and decision-making in small-scale enterprises.',
-                'image' => 'images/portfolio/experience-award.png',
-            ],
-            [
                 'title' => 'Digital Literacy Volunteer Mentor',
                 'organization' => 'Community MSME Empowerment Program',
                 'category' => 'Leadership & Volunteering',
@@ -139,6 +128,77 @@ class DummyPortfolio
                 'start_date' => '2025-03-01',
                 'end_date' => '2025-05-01',
                 'description' => 'Completed hands-on training in relational SQL querying, Python data cleaning, ETL concepts with Pentaho, and executive dashboard design in Power BI & Looker Studio.',
+            ],
+        ];
+    }
+
+    public static function certifications(): array
+    {
+        return [
+            [
+                'title' => 'Business Analysis Foundations',
+                'issuer' => 'Professional Business Analysis Institute (Placeholder)',
+                'category' => 'Business Analysis',
+                'issue_date' => '2025-06-01',
+                'credential_id' => 'BAF-2025-001',
+                'credential_url' => null,
+                'image' => 'images/portfolio/certificate-1.png',
+            ],
+            [
+                'title' => 'Applied Data Analytics & SQL',
+                'issuer' => 'Data & BI Academy (Placeholder)',
+                'category' => 'Data Analytics',
+                'issue_date' => '2025-05-01',
+                'credential_id' => 'DA-2025-089',
+                'credential_url' => null,
+                'image' => 'images/portfolio/certificate-2.png',
+            ],
+            [
+                'title' => 'Enterprise Systems & BPMN',
+                'issuer' => 'Information Systems Workshop Series (Placeholder)',
+                'category' => 'System Analysis',
+                'issue_date' => '2024-11-01',
+                'credential_id' => 'ESB-2024-042',
+                'credential_url' => null,
+                'image' => 'images/portfolio/certificate-3.png',
+            ],
+        ];
+    }
+
+    public static function awards(): array
+    {
+        return [
+            [
+                'title' => 'First-Place Essay Competition',
+                'organization' => 'UKM Penelitian & Penalaran (UKM P&P)',
+                'badge' => '1st Place Winner',
+                'year' => '2024',
+                'description' => 'Recognized with First Place for an analytical essay proposing accessible digital information systems to strengthen operational transparency and financial decision-making in small enterprises.',
+                'image' => 'images/portfolio/award-essay.png',
+            ],
+            [
+                'title' => 'Ignite Future Fest 2025',
+                'organization' => 'Campus Innovation & Technology Forum',
+                'badge' => 'Featured Achievement',
+                'year' => '2025',
+                'description' => 'Selected contributor and presenter sharing practical perspectives on youth digital readiness, structured business analysis, and data-informed problem solving.',
+                'image' => 'images/portfolio/award-event.png',
+            ],
+            [
+                'title' => 'National Business Systems Case Challenge',
+                'organization' => 'Association of Information Systems (Placeholder)',
+                'badge' => 'Finalist (Sample)',
+                'year' => '2025',
+                'description' => 'Designed an end-to-end ERP workflow optimization proposal and KPI monitoring blueprint for a mid-sized logistics case study.',
+                'image' => null,
+            ],
+            [
+                'title' => 'Dean’s Recognition for Applied Systems Project',
+                'organization' => 'Faculty of Computer Science (Placeholder)',
+                'badge' => 'Academic Honor (Sample)',
+                'year' => '2025',
+                'description' => 'Commended for clarity in system documentation, ERD normalization, and stakeholder requirement traceability during capstone review.',
+                'image' => null,
             ],
         ];
     }

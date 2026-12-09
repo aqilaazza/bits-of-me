@@ -9,6 +9,7 @@ Route::get('projects', [PortfolioController::class, 'projects'])->name('projects
 Route::get('projects/{slug}', [PortfolioController::class, 'project'])->name('projects.show');
 Route::get('skills', [PortfolioController::class, 'skills'])->name('skills');
 Route::get('experience', [PortfolioController::class, 'experience'])->name('experience');
+Route::get('achievements', [PortfolioController::class, 'achievements'])->name('achievements');
 Route::get('contact', [PortfolioController::class, 'contact'])->name('contact');
 
 Route::prefix('admin')->name('admin.')->group(function () {

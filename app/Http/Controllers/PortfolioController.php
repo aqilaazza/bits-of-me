@@ -42,6 +42,15 @@ class PortfolioController extends Controller
         ]);
     }
 
+    public function achievements(): View
+    {
+        return view('achievements', [
+            'profile' => DummyPortfolio::profile(),
+            'certifications' => DummyPortfolio::certifications(),
+            'awards' => DummyPortfolio::awards(),
+        ]);
+    }
+
     public function projects(): View
     {
         $projects = DummyPortfolio::projects();

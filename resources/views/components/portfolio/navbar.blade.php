@@ -6,6 +6,7 @@
         'Projects' => [route('projects'), 'projects*'],
         'Skills' => [route('skills'), 'skills'],
         'Experience' => [Route::has('experience') ? route('experience') : null, 'experience'],
+        'Achievements' => [route('achievements'), 'achievements'],
         'Contact' => [Route::has('contact') ? route('contact') : '#contact', 'contact'],
     ];
 
