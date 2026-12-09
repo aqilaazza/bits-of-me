@@ -50,7 +50,8 @@
             </div>
 
             <div class="lg:col-span-7">
-                <form data-contact-form novalidate class="rounded-lg border border-line bg-white p-6 sm:p-10">
+                <form method="POST" action="{{ route('contact.store') }}" data-contact-form novalidate class="rounded-lg border border-line bg-white p-6 sm:p-10">
+                    @csrf
                     <h2 class="font-display text-2xl font-medium leading-8">Send a Message</h2>
                     <p class="mt-2 text-sm text-muted">Share details about a role, analytical project, or collaboration inquiry.</p>
 
