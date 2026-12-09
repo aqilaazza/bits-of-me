@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Certification;
 use App\Models\ContactMessage;
 use App\Support\PortfolioData;
 use Illuminate\Http\JsonResponse;
@@ -78,6 +79,14 @@ class PortfolioController extends Controller
             'profile' => PortfolioData::profile(),
             'certifications' => PortfolioData::certifications(),
             'awards' => PortfolioData::awards(),
+        ]);
+    }
+
+    public function certificate(Certification $certification): View
+    {
+        return view('certificate-detail', [
+            'profile' => PortfolioData::profile(),
+            'certificate' => PortfolioData::certification($certification),
         ]);
     }
 

@@ -10,6 +10,7 @@ use App\Models\Project;
 use App\Models\Skill;
 use App\Models\SkillCategory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PortfolioTest extends TestCase
@@ -128,6 +129,68 @@ class PortfolioTest extends TestCase
             ->assertOk()
             ->assertSee('DB Award')
             ->assertSee('DB Certification');
+    }
+
+    public function test_certificate_card_links_to_detail_and_image_is_shown_inline(): void
+    {
+        Storage::fake('public');
+
+        $path = 'certifications/documents/cert.png';
+        Storage::disk('public')->put($path, 'fake-image');
+
+        $certification = Certification::query()->create([
+            'title' => 'Inline Certificate',
+            'issuer' => 'Test Institute',
+            'issue_date' => '2025-05-01',
+            'certificate_file' => $path,
+        ]);
+
+        $this->get('/achievements')
+            ->assertOk()
+            ->assertSee(route('certificates.show', $certification), false);
+
+        $this->get(route('certificates.show', $certification))
+            ->assertOk()
+            ->assertSee('Inline Certificate')
+            ->assertSee('storage/'.$path, false);
+    }
+
+    public function test_certificate_detail_embeds_pdf(): void
+    {
+        Storage::fake('public');
+
+        $path = 'certifications/documents/cert.pdf';
+        Storage::disk('public')->put($path, '%PDF-1.4');
+
+        $certification = Certification::query()->create([
+            'title' => 'PDF Certificate',
+            'issuer' => 'Test Institute',
+            'issue_date' => '2025-05-01',
+            'certificate_file' => $path,
+        ]);
+
+        $this->get(route('certificates.show', $certification))
+            ->assertOk()
+            ->assertSee('application/pdf', false)
+            ->assertSee('storage/'.$path, false);
+    }
+
+    public function test_certificate_detail_without_file_shows_message(): void
+    {
+        $certification = Certification::query()->create([
+            'title' => 'Empty Certificate',
+            'issuer' => 'Test Institute',
+            'issue_date' => '2025-05-01',
+        ]);
+
+        $this->get(route('certificates.show', $certification))
+            ->assertOk()
+            ->assertSee('File sertifikat belum diunggah.');
+    }
+
+    public function test_unknown_certificate_returns_not_found(): void
+    {
+        $this->get('/achievements/certificates/99999')->assertNotFound();
     }
 
     public function test_contact_form_stores_a_message(): void

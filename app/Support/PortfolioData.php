@@ -112,15 +112,47 @@ class PortfolioData
             ->orderBy('display_order')
             ->orderByDesc('issue_date')
             ->get()
-            ->map(fn (Certification $certification) => [
-                'title' => $certification->title,
-                'issuer' => $certification->issuer,
-                'category' => $certification->category,
-                'issue_date' => $certification->issue_date,
-                'credential_id' => $certification->credential_id,
-                'credential_url' => $certification->credential_url,
-                'image' => self::media($certification->image),
-            ])->all();
+            ->map(fn (Certification $certification) => self::certificationArray($certification))
+            ->all();
+    }
+
+    public static function certification(Certification $certification): array
+    {
+        return self::certificationArray($certification);
+    }
+
+    private static function certificationArray(Certification $certification): array
+    {
+        $file = $certification->certificate_file;
+        $extension = $file ? strtolower(pathinfo($file, PATHINFO_EXTENSION)) : '';
+
+        $type = match (true) {
+            in_array($extension, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true) => 'image',
+            $extension === 'pdf' => 'pdf',
+            default => null,
+        };
+
+        $certificateFile = $file ? self::media($file) : null;
+
+        if ($certificateFile === self::MISSING_MEDIA) {
+            $certificateFile = null;
+            $type = null;
+        }
+
+        return [
+            'id' => $certification->id,
+            'title' => $certification->title,
+            'issuer' => $certification->issuer,
+            'category' => $certification->category,
+            'issue_date' => $certification->issue_date,
+            'expiry_date' => $certification->expiry_date,
+            'credential_id' => $certification->credential_id,
+            'credential_url' => $certification->credential_url,
+            'description' => $certification->description,
+            'image' => self::media($certification->image),
+            'certificate_file' => $certificateFile,
+            'certificate_type' => $type,
+        ];
     }
 
     public static function awards(): array

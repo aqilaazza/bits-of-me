@@ -22,6 +22,7 @@ Route::get('projects/{slug}', [PortfolioController::class, 'project'])->name('pr
 Route::get('skills', [PortfolioController::class, 'skills'])->name('skills');
 Route::get('experience', [PortfolioController::class, 'experience'])->name('experience');
 Route::get('achievements', [PortfolioController::class, 'achievements'])->name('achievements');
+Route::get('achievements/certificates/{certification}', [PortfolioController::class, 'certificate'])->name('certificates.show');
 Route::get('contact', [PortfolioController::class, 'contact'])->name('contact');
 Route::post('contact', [PortfolioController::class, 'submitContact'])
     ->middleware('throttle:6,1')
