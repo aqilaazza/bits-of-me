@@ -57,12 +57,9 @@
                     <input type="number" min="0" name="display_order" value="{{ old('display_order', $experience->display_order ?? 0) }}" class="{{ $input }}">
                 </label>
                 <div>
-                    <label class="{{ $label }}">Gambar
-                        <input type="file" name="image" accept="image/*" class="{{ $input }}">
-                    </label>
-                    @if ($experience->image)
-                        <img src="{{ \Illuminate\Support\Facades\Storage::url($experience->image) }}" alt="Gambar" class="mt-2 h-16 w-28 rounded border border-line object-cover">
-                    @endif
+                    <x-admin.image-field name="image" label="Gambar" aspect="16/9" frame="16:9"
+                                          :current="$experience->image ? \Illuminate\Support\Facades\Storage::url($experience->image) : null"
+                                          preview-width="w-36" crop-title="Sesuaikan gambar experience" />
                 </div>
             </div>
 

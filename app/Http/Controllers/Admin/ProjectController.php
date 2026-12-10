@@ -116,6 +116,22 @@ class ProjectController extends Controller
             ->with('status', 'Gambar galeri berhasil diunggah.');
     }
 
+    public function updateImage(Request $request, Project $project, ProjectImage $image): RedirectResponse
+    {
+        abort_unless($image->project_id === $project->id, 404);
+
+        $data = $request->validate([
+            'image' => ['required', 'image', 'max:4096'],
+        ]);
+
+        $image->image_path = $this->storeUpload($data['image'], 'projects/gallery', $image->image_path);
+        $image->save();
+
+        return redirect()
+            ->route('admin.projects.edit', $project)
+            ->with('status', 'Gambar galeri berhasil disesuaikan.');
+    }
+
     public function destroyImage(Project $project, ProjectImage $image): RedirectResponse
     {
         abort_unless($image->project_id === $project->id, 404);

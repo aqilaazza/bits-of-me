@@ -69,12 +69,8 @@
             </label>
 
             <div class="mt-4">
-                <label class="{{ $label }}">Thumbnail
-                    <input type="file" name="thumbnail" accept="image/*" class="{{ $input }}">
-                </label>
-                @if ($thumbUrl)
-                    <img src="{{ $thumbUrl }}" alt="Thumbnail" class="mt-2 h-24 w-40 rounded border border-line object-cover">
-                @endif
+                <x-admin.image-field name="thumbnail" label="Thumbnail" aspect="2/1" frame="2:1"
+                                      :current="$thumbUrl" preview-width="w-40" crop-title="Sesuaikan thumbnail project" />
             </div>
         </section>
 
@@ -127,11 +123,24 @@
                         <img src="{{ \Illuminate\Support\Facades\Storage::url($image->image_path) }}" alt="{{ $image->caption }}" class="h-36 w-full object-cover">
                         <figcaption class="flex items-center justify-between gap-2 border-t border-line bg-cream px-3 py-2 text-xs">
                             <span class="truncate text-muted">{{ $image->caption ?: 'Tanpa caption' }}</span>
-                            <form method="POST" action="{{ route('admin.projects.images.destroy', [$project, $image]) }}" data-confirm="Hapus gambar ini?">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="font-medium text-[#b91c1c] hover:underline">Hapus</button>
-                            </form>
+                            <div class="flex items-center gap-3">
+                                <form method="POST" action="{{ route('admin.projects.images.update', [$project, $image]) }}" enctype="multipart/form-data">
+                                    @csrf
+                                    @method('PUT')
+                                    <div data-image-crop-field data-aspect="16/9" data-frame="16:9" data-auto-submit="1"
+                                         data-crop-title="Sesuaikan gambar galeri">
+                                        <input type="file" name="image" accept="image/*" class="hidden" data-image-crop-input>
+                                        <button type="button" data-image-crop-existing
+                                                data-image-crop-src="{{ \Illuminate\Support\Facades\Storage::url($image->image_path) }}"
+                                                class="font-medium hover:underline">Sesuaikan</button>
+                                    </div>
+                                </form>
+                                <form method="POST" action="{{ route('admin.projects.images.destroy', [$project, $image]) }}" data-confirm="Hapus gambar ini?">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="font-medium text-[#b91c1c] hover:underline">Hapus</button>
+                                </form>
+                            </div>
                         </figcaption>
                     </figure>
                 @empty
@@ -142,9 +151,8 @@
             <form method="POST" action="{{ route('admin.projects.images.store', $project) }}" enctype="multipart/form-data"
                   class="mt-5 grid gap-3 rounded-md border border-dashed border-line bg-cream p-4 sm:grid-cols-[1fr_1fr_auto]">
                 @csrf
-                <label class="{{ $label }}">Gambar
-                    <input type="file" name="image" accept="image/*" required class="{{ $input }}">
-                </label>
+                <x-admin.image-field name="image" label="Gambar" aspect="16/9" frame="16:9" :required="true"
+                                      preview-width="w-32" crop-title="Sesuaikan gambar galeri" />
                 <label class="{{ $label }}">Caption
                     <input type="text" name="caption" class="{{ $input }}">
                 </label>

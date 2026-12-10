@@ -64,12 +64,8 @@
             <h2 class="font-display text-xl font-medium">Foto & CV</h2>
             <div class="mt-4 grid gap-6 sm:grid-cols-2">
                 <div>
-                    <label class="{{ $label }}">Foto Profil
-                        <input type="file" name="profile_photo" accept="image/*" class="{{ $input }}">
-                    </label>
-                    @if ($photoUrl)
-                        <img src="{{ $photoUrl }}" alt="Foto profil" class="mt-3 h-28 w-28 rounded-md border border-line object-cover">
-                    @endif
+                    <x-admin.image-field name="profile_photo" label="Foto Profil" aspect="11/14" frame="11:14"
+                                          :current="$photoUrl" preview-width="w-28" />
                 </div>
                 <div>
                     <label class="{{ $label }}">File CV (PDF/DOC)
@@ -80,12 +76,8 @@
                     @endif
                 </div>
                 <div>
-                    <label class="{{ $label }}">Foto About (bagian "Hi, I'm ...")
-                        <input type="file" name="about_image" accept="image/*" class="{{ $input }}">
-                    </label>
-                    @if ($aboutUrl)
-                        <img src="{{ $aboutUrl }}" alt="Foto about" class="mt-3 h-28 w-full max-w-[220px] rounded-md border border-line object-cover">
-                    @endif
+                    <x-admin.image-field name="about_image" label="Foto About (landing page)"
+                                          aspect="3/2" frame="3:2" :current="$aboutUrl" preview-width="w-40" />
                 </div>
             </div>
         </section>
