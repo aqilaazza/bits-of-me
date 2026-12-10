@@ -122,6 +122,22 @@ class PortfolioTest extends TestCase
             ->assertSee('Internship Experience');
     }
 
+    public function test_about_page_shows_experience_images(): void
+    {
+        Experience::query()->create([
+            'title' => 'DB Internship',
+            'organization' => 'PT Contoh',
+            'category' => 'Internship Experience',
+            'start_date' => '2025-01-01',
+            'image' => 'images/home/hero-background.jpeg',
+        ]);
+
+        $this->get('/about')
+            ->assertOk()
+            ->assertSee('DB Internship')
+            ->assertSee('images/home/hero-background.jpeg', false);
+    }
+
     public function test_achievements_are_shown_from_database(): void
     {
         Award::query()->create([

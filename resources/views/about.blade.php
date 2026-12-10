@@ -104,7 +104,12 @@
                             </div>
                             <span class="font-mono text-xs text-muted">{{ $format($item['start_date']) }}{{ $item['end_date'] ? ' – '.$format($item['end_date']) : '' }}</span>
                         </div>
-                        <p class="mt-3 text-sm leading-[22px] text-muted">{{ $item['description'] }}</p>
+                        <div class="mt-4 flex flex-col gap-6 md:flex-row md:items-center">
+                            <p class="flex-1 text-sm leading-[22px] text-muted">{{ $item['description'] }}</p>
+                            @isset($item['image'])
+                                <x-portfolio.image :src="$item['image']" :alt="$item['organization']" class="h-40 w-full shrink-0 rounded border border-line md:w-72" />
+                            @endisset
+                        </div>
                     </li>
                 @endforeach
             </ul>
