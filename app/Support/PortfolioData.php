@@ -33,6 +33,7 @@ class PortfolioData
             'whatsapp' => $profile?->whatsapp ?? '',
             'profile_photo' => self::media($profile?->profile_photo),
             'about_image' => self::media($profile?->about_image),
+            'about_portrait' => self::media($profile?->about_portrait ?: 'images/portfolio/about-portrait.png'),
             'cv_file' => self::media($profile?->cv_file),
             'social_links' => array_merge(
                 ['LinkedIn' => '', 'GitHub' => ''],
