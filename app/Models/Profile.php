@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
     'biography',
     'profile_photo',
     'about_image',
+    'about_portrait',
     'email',
     'location',
     'whatsapp',

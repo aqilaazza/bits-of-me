@@ -21,6 +21,13 @@
                 ? \Illuminate\Support\Facades\Storage::url($profile->about_image)
                 : asset($profile->about_image))
             : null;
+        $aboutPortraitUrl = $profile->about_portrait
+            ? (\Illuminate\Support\Facades\Storage::disk('public')->exists($profile->about_portrait)
+                ? \Illuminate\Support\Facades\Storage::url($profile->about_portrait)
+                : asset($profile->about_portrait))
+            : (file_exists(public_path('images/portfolio/about-portrait.png'))
+                ? asset('images/portfolio/about-portrait.png')
+                : null);
         $cvUrl = $profile->cv_file
             ? (\Illuminate\Support\Facades\Storage::disk('public')->exists($profile->cv_file)
                 ? \Illuminate\Support\Facades\Storage::url($profile->cv_file)
@@ -78,6 +85,11 @@
                 <div>
                     <x-admin.image-field name="about_image" label="Foto About (landing page)"
                                           aspect="3/2" frame="3:2" :current="$aboutUrl" preview-width="w-40" />
+                </div>
+                <div>
+                    <x-admin.image-field name="about_portrait" label="Foto Halaman About"
+                                          aspect="1/1" frame="1:1" :current="$aboutPortraitUrl"
+                                          preview-width="w-32" crop-title="Sesuaikan foto halaman About" />
                 </div>
             </div>
         </section>

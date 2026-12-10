@@ -45,6 +45,19 @@ class PortfolioTest extends TestCase
             ->assertSee('Jane Portfolio');
     }
 
+    public function test_about_page_uses_the_about_portrait_from_database(): void
+    {
+        Profile::query()->create([
+            'full_name' => 'Jane Portfolio',
+            'about_portrait' => 'images/home/hero-background.jpeg',
+        ]);
+
+        $this->get('/about')
+            ->assertOk()
+            ->assertSee('images/home/hero-background.jpeg', false)
+            ->assertDontSee('images/portfolio/about-portrait.png', false);
+    }
+
     public function test_published_projects_are_listed_and_drafts_are_hidden(): void
     {
         Project::query()->create([

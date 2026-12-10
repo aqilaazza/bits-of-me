@@ -16,7 +16,7 @@
         <div class="{{ $wrap }} grid items-center gap-12 lg:grid-cols-12">
             <figure class="lg:col-span-5">
                 <div class="rounded-lg border border-line bg-white p-3">
-                    <x-portfolio.image src="images/portfolio/about-portrait.png" :alt="$profile['full_name']" class="h-[420px] w-full rounded" />
+                    <x-portfolio.image :src="$profile['about_portrait']" :alt="$profile['full_name']" class="h-[420px] w-full rounded" />
                 </div>
                 <figcaption class="mt-3 flex justify-between px-1 font-mono text-xs uppercase text-muted">
                     <span>{{ $profile['full_name'] }}</span>
