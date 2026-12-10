@@ -50,6 +50,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('experiences', ExperienceController::class)->except('show');
         Route::resource('projects', ProjectController::class)->except('show');
         Route::post('projects/{project}/images', [ProjectController::class, 'storeImage'])->name('projects.images.store');
+        Route::put('projects/{project}/images/{image}', [ProjectController::class, 'updateImage'])->name('projects.images.update');
         Route::delete('projects/{project}/images/{image}', [ProjectController::class, 'destroyImage'])->name('projects.images.destroy');
 
         Route::resource('skill-categories', SkillCategoryController::class)

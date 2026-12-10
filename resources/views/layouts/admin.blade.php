@@ -103,5 +103,62 @@
             @yield('content')
         </main>
     </div>
+
+    <dialog data-image-crop-modal
+            class="m-auto max-h-[92vh] w-[min(94vw,880px)] overflow-hidden rounded-lg border border-line bg-white p-0 shadow-xl backdrop:bg-black/60">
+        <div class="flex max-h-[92vh] flex-col">
+            <div class="flex items-start justify-between gap-4 border-b border-line px-4 py-3 sm:px-6">
+                <div>
+                    <p class="font-mono text-[10px] uppercase tracking-wide text-muted">Review &amp; Crop</p>
+                    <h2 class="font-display text-lg font-medium" data-image-crop-title>Sesuaikan gambar</h2>
+                    <p class="mt-0.5 text-xs text-muted" data-image-crop-frame></p>
+                </div>
+                <button type="button" data-image-crop-close
+                        class="rounded-md border border-line px-3 py-1.5 text-xs font-medium hover:bg-cream">
+                    Tutup
+                </button>
+            </div>
+
+            <div class="min-h-0 flex-1 bg-[#2b241f] p-3 sm:p-4">
+                <div class="h-[45vh] w-full overflow-hidden sm:h-[55vh]" data-image-crop-stage>
+                    <img data-image-crop-image alt="Pratinjau crop" class="block max-w-full">
+                </div>
+            </div>
+
+            <div class="border-t border-line bg-white px-4 py-3 sm:px-6">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <label class="flex flex-1 items-center gap-3 text-xs font-medium text-brown">Zoom
+                        <input type="range" min="1" max="3" step="0.01" value="1" data-image-crop-zoom
+                               class="w-full accent-brown">
+                    </label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" data-image-crop-rotate="-90"
+                                class="rounded-md border border-line px-3 py-1.5 text-xs font-medium hover:bg-cream">
+                            Putar kiri
+                        </button>
+                        <button type="button" data-image-crop-rotate="90"
+                                class="rounded-md border border-line px-3 py-1.5 text-xs font-medium hover:bg-cream">
+                            Putar kanan
+                        </button>
+                        <button type="button" data-image-crop-reset
+                                class="rounded-md border border-line px-3 py-1.5 text-xs font-medium hover:bg-cream">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-3 flex items-center justify-end gap-2">
+                    <button type="button" data-image-crop-cancel
+                            class="rounded-md border border-line px-4 py-2 text-sm font-medium hover:bg-cream">
+                        Batal
+                    </button>
+                    <button type="button" data-image-crop-apply
+                            class="rounded-md bg-brown px-4 py-2 text-sm font-medium text-white hover:opacity-85">
+                        Gunakan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </dialog>
 </body>
 </html>

@@ -37,12 +37,9 @@
                 <input type="number" min="0" name="display_order" value="{{ old('display_order', $award->display_order ?? 0) }}" class="{{ $input }}">
             </label>
             <div class="sm:col-span-2">
-                <label class="{{ $label }}">Dokumentasi / Gambar
-                    <input type="file" name="image" accept="image/*" class="{{ $input }}">
-                </label>
-                @if ($award->image)
-                    <img src="{{ \Illuminate\Support\Facades\Storage::url($award->image) }}" alt="Dokumentasi" class="mt-2 h-20 w-32 rounded border border-line object-cover">
-                @endif
+                <x-admin.image-field name="image" label="Dokumentasi / Gambar" aspect="4/1" frame="4:1"
+                                      :current="$award->image ? \Illuminate\Support\Facades\Storage::url($award->image) : null"
+                                      preview-width="w-48" crop-title="Sesuaikan gambar penghargaan" />
             </div>
         </div>
 
