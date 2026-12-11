@@ -101,10 +101,12 @@ class PortfolioController extends Controller
 
         foreach (array_slice(PortfolioData::awards(), 0, 2) as $award) {
             $milestones[] = [
+                'type' => 'award',
                 'badge' => $award['badge'] ?: 'Award',
                 'year' => $award['year'] !== null ? (string) $award['year'] : '',
                 'title' => $award['title'],
                 'description' => $award['description'] ?: $award['organization'],
+                'image' => $award['image'],
             ];
         }
 
@@ -114,10 +116,12 @@ class PortfolioController extends Controller
             $certification = $certifications[0];
 
             $milestones[] = [
+                'type' => 'certification',
                 'badge' => 'Certification',
                 'year' => $certification['issue_date']?->format('Y') ?? '',
                 'title' => $certification['title'],
                 'description' => $certification['issuer'],
+                'image' => $certification['image'],
             ];
         }
 

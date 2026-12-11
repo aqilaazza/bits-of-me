@@ -8,6 +8,13 @@
     $heading = 'mt-2 font-display text-[28px] font-medium leading-tight sm:text-[34px]';
     $button = 'inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-opacity hover:opacity-85';
     $format = fn ($date) => \Illuminate\Support\Carbon::parse($date)->format('M Y');
+
+    $isCertification = fn (array $item) => ($item['type'] ?? null) === 'certification' || ($item['badge'] ?? null) === 'Certification';
+
+    // Sertifikasi selalu di atas, lalu penghargaan / winner di bawahnya.
+    $milestones = collect($milestones)
+        ->sortBy(fn (array $item) => $isCertification($item) ? 0 : 1)
+        ->values();
 @endphp
 
 @section('content')
@@ -16,7 +23,7 @@
         <div class="{{ $wrap }} grid items-center gap-12 lg:grid-cols-12">
             <figure class="lg:col-span-5">
                 <div class="rounded-lg border border-line bg-white p-3">
-                    <x-portfolio.image :src="$profile['about_portrait']" :alt="$profile['full_name']" class="h-[420px] w-full rounded" />
+                    <x-portfolio.image :src="$profile['about_portrait'] ?? 'images/portfolio/about-portrait.png'" :alt="$profile['full_name']" class="h-[420px] w-full rounded" />
                 </div>
                 <figcaption class="mt-3 flex justify-between px-1 font-mono text-xs uppercase text-muted">
                     <span>{{ $profile['full_name'] }}</span>
@@ -52,33 +59,70 @@
             <p class="{{ $eyebrow }}">Education</p>
             <h2 class="{{ $heading }}">My Academic Journey</h2>
 
+            @php
+                $educationFacts = array_filter([
+                    'GPA' => $about['education']['gpa'] !== null ? number_format($about['education']['gpa'], 2).' / 4.00' : null,
+                    'Major' => $about['education']['major'] ?: null,
+                    'Faculty' => $about['education']['faculty'] ?: null,
+                    'Location' => $about['education']['location'] ?: null,
+                ]);
+
+                $hasCoursework = ! empty($about['education']['coursework']);
+                $hasActivities = ! empty($about['education']['activities']);
+            @endphp
+
             <article class="mt-8 rounded-lg border border-line bg-cream p-6 sm:p-8">
-                <div class="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                        <h3 class="font-display text-2xl font-medium leading-8">{{ $about['education']['degree'] }}</h3>
-                        <p class="mt-1 text-sm text-muted">{{ $about['education']['school'] }}</p>
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        @if ($about['education']['logo'])
+                            <img src="{{ asset($about['education']['logo']) }}"
+                                 alt="Logo {{ $about['education']['school'] }}"
+                                 loading="lazy"
+                                 class="h-16 w-16 shrink-0 object-contain">
+                        @endif
+                        <div>
+                            <h3 class="font-display text-2xl font-medium leading-8">{{ $about['education']['degree'] }}</h3>
+                            <p class="mt-1 text-sm text-muted">{{ $about['education']['school'] }}</p>
+                        </div>
                     </div>
                     <span class="font-mono text-xs text-muted">{{ $about['education']['period'] }}</span>
                 </div>
 
-                <div class="mt-6 grid gap-6 md:grid-cols-2">
-                    <div>
-                        <h4 class="text-xs font-semibold uppercase tracking-wide">Relevant Coursework</h4>
-                        <ul class="mt-3 flex flex-wrap gap-2">
-                            @foreach ($about['education']['coursework'] as $course)
-                                <li class="rounded-full border border-line bg-white px-3 py-1 text-xs">{{ $course }}</li>
-                            @endforeach
-                        </ul>
+                @if ($educationFacts)
+                    <dl class="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4">
+                        @foreach ($educationFacts as $label => $value)
+                            <div class="flex items-baseline gap-1.5">
+                                <dt class="font-mono text-[10px] uppercase tracking-wide text-brown-soft">{{ $label }}</dt>
+                                <dd class="text-[13px] font-medium leading-5">{{ $value }}</dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                @endif
+
+                @if ($hasCoursework || $hasActivities)
+                    <div class="mt-6 grid gap-6 {{ $hasCoursework && $hasActivities ? 'md:grid-cols-2' : '' }}">
+                        @if ($hasCoursework)
+                            <div>
+                                <h4 class="text-xs font-semibold uppercase tracking-wide">Relevant Coursework</h4>
+                                <ul class="mt-3 flex flex-wrap gap-2">
+                                    @foreach ($about['education']['coursework'] as $course)
+                                        <li class="rounded-full border border-line bg-white px-3 py-1 text-xs">{{ $course }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+                        @if ($hasActivities)
+                            <div>
+                                <h4 class="text-xs font-semibold uppercase tracking-wide">Academic Activities</h4>
+                                <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[13px] leading-[19px] text-muted">
+                                    @foreach ($about['education']['activities'] as $activity)
+                                        <li>{{ $activity }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
                     </div>
-                    <div>
-                        <h4 class="text-xs font-semibold uppercase tracking-wide">Academic Activities</h4>
-                        <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[13px] leading-[19px] text-muted">
-                            @foreach ($about['education']['activities'] as $activity)
-                                <li>{{ $activity }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </div>
+                @endif
             </article>
         </div>
     </section>
@@ -127,16 +171,41 @@
                 <a href="{{ route('achievements') }}" class="text-sm font-medium hover:underline">All Achievements →</a>
             </div>
 
-            <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="mt-8 grid gap-4 md:grid-cols-2">
                 @foreach ($milestones as $milestone)
-                    <article class="rounded-lg border border-line bg-cream p-5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium">{{ $milestone['badge'] }}</span>
-                            <span class="font-mono text-xs text-muted">{{ $milestone['year'] }}</span>
-                        </div>
-                        <h3 class="mt-3 font-display text-xl font-medium leading-7">{{ $milestone['title'] }}</h3>
-                        <p class="mt-2 text-sm leading-[22px] text-muted">{{ $milestone['description'] }}</p>
-                    </article>
+                    @if ($isCertification($milestone))
+                        <article class="overflow-hidden rounded-lg border border-line bg-cream md:col-span-2 md:grid md:grid-cols-2">
+                            @if (! empty($milestone['image']))
+                                <div class="aspect-[19/10] w-full overflow-hidden border-b border-line bg-white md:border-b-0 md:border-r">
+                                    <x-portfolio.image :src="$milestone['image']" :alt="$milestone['title']" class="h-full w-full" />
+                                </div>
+                            @endif
+                            <div class="flex flex-col justify-center p-5 sm:p-6">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium">{{ $milestone['badge'] }}</span>
+                                    <span class="font-mono text-xs text-muted">{{ $milestone['year'] }}</span>
+                                </div>
+                                <h3 class="mt-3 font-display text-xl font-medium leading-7">{{ $milestone['title'] }}</h3>
+                                <p class="mt-2 text-sm leading-[22px] text-muted">{{ $milestone['description'] }}</p>
+                            </div>
+                        </article>
+                    @else
+                        <article class="overflow-hidden rounded-lg border border-line bg-cream">
+                            @if (! empty($milestone['image']))
+                                <div class="aspect-[4/1] w-full overflow-hidden border-b border-line bg-white">
+                                    <x-portfolio.image :src="$milestone['image']" :alt="$milestone['title']" class="h-full w-full" />
+                                </div>
+                            @endif
+                            <div class="p-5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium">{{ $milestone['badge'] }}</span>
+                                    <span class="font-mono text-xs text-muted">{{ $milestone['year'] }}</span>
+                                </div>
+                                <h3 class="mt-3 font-display text-xl font-medium leading-7">{{ $milestone['title'] }}</h3>
+                                <p class="mt-2 text-sm leading-[22px] text-muted">{{ $milestone['description'] }}</p>
+                            </div>
+                        </article>
+                    @endif
                 @endforeach
             </div>
         </div>

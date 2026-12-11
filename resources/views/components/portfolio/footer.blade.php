@@ -9,6 +9,7 @@
 
         <ul class="flex flex-wrap gap-6 text-xs font-medium text-muted">
             @foreach ($profile['social_links'] as $label => $url)
+                @continue ($url === '')
                 <li><a href="{{ $url }}" target="_blank" rel="noopener" class="hover:text-brown">{{ $label }}</a></li>
             @endforeach
             <li><a href="mailto:{{ $profile['email'] }}" class="hover:text-brown">{{ $profile['email'] }}</a></li>
