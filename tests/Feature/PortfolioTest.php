@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Award;
 use App\Models\Certification;
+use App\Models\Education;
 use App\Models\Experience;
 use App\Models\Profile;
 use App\Models\Project;
@@ -45,6 +46,25 @@ class PortfolioTest extends TestCase
             ->assertSee('Jane Portfolio');
     }
 
+    public function test_footer_shows_each_social_link_once_and_skips_empty_entries(): void
+    {
+        Profile::query()->create([
+            'full_name' => 'Jane Portfolio',
+            'email' => 'jane@example.com',
+            'social_links' => [
+                'GitHub' => '',
+                'Github' => 'https://github.com/jane',
+            ],
+        ]);
+
+        $response = $this->get('/about');
+
+        $response->assertOk()
+            ->assertSee('https://github.com/jane', false);
+
+        $this->assertSame(1, substr_count(strtolower($response->getContent()), '>github</a>'));
+    }
+
     public function test_about_page_uses_the_about_portrait_from_database(): void
     {
         Profile::query()->create([
@@ -56,6 +76,38 @@ class PortfolioTest extends TestCase
             ->assertOk()
             ->assertSee('images/home/hero-background.jpeg', false)
             ->assertDontSee('images/portfolio/about-portrait.png', false);
+    }
+
+    public function test_about_page_shows_the_education_logo(): void
+    {
+        Education::query()->create([
+            'institution' => 'Politeknik Negeri Malang',
+            'degree' => 'Applied Bachelor of Information Systems',
+            'logo' => 'images/home/business-tech-1.jpeg',
+        ]);
+
+        $this->get('/about')
+            ->assertOk()
+            ->assertSee('Politeknik Negeri Malang')
+            ->assertSee('images/home/business-tech-1.jpeg', false);
+    }
+
+    public function test_about_page_shows_education_details(): void
+    {
+        Education::query()->create([
+            'institution' => 'Politeknik Negeri Malang',
+            'degree' => 'Applied Bachelor',
+            'major' => 'Business Information Systems',
+            'faculty' => 'Information Technology',
+            'location' => 'Malang',
+            'gpa' => 3.86,
+        ]);
+
+        $this->get('/about')
+            ->assertOk()
+            ->assertSee('Business Information Systems')
+            ->assertSee('Information Technology')
+            ->assertSee('3.86 / 4.00');
     }
 
     public function test_published_projects_are_listed_and_drafts_are_hidden(): void
@@ -136,6 +188,32 @@ class PortfolioTest extends TestCase
             ->assertOk()
             ->assertSee('DB Internship')
             ->assertSee('images/home/hero-background.jpeg', false);
+    }
+
+    public function test_about_page_shows_milestone_images(): void
+    {
+        Award::query()->create([
+            'title' => 'DB Award',
+            'organizer' => 'DB Organizer',
+            'badge' => 'Winner',
+            'year' => 2025,
+            'description' => 'Awarded for something.',
+            'image' => 'images/home/business-tech-1.jpeg',
+        ]);
+
+        Certification::query()->create([
+            'title' => 'DB Certification',
+            'issuer' => 'DB Institute',
+            'issue_date' => '2025-05-01',
+            'image' => 'images/home/business-tech-2.jpeg',
+        ]);
+
+        $this->get('/about')
+            ->assertOk()
+            ->assertSee('DB Award')
+            ->assertSee('images/home/business-tech-1.jpeg', false)
+            ->assertSee('DB Certification')
+            ->assertSee('images/home/business-tech-2.jpeg', false);
     }
 
     public function test_achievements_are_shown_from_database(): void

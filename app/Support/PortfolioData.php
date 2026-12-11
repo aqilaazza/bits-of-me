@@ -24,6 +24,26 @@ class PortfolioData
     {
         $profile = self::has('profiles') ? Profile::query()->first() : null;
 
+        $socialLinks = [];
+        $canonicalLabels = [
+            'linkedin' => 'LinkedIn',
+            'github' => 'GitHub',
+            'whatsapp' => 'WhatsApp',
+            'instagram' => 'Instagram',
+        ];
+
+        foreach ($profile?->social_links ?? [] as $label => $url) {
+            $label = trim((string) $label);
+            $url = trim((string) $url);
+
+            if ($label === '' || $url === '') {
+                continue;
+            }
+
+            $key = strtolower($label);
+            $socialLinks[$canonicalLabels[$key] ?? $label] = $url;
+        }
+
         return [
             'full_name' => $profile?->full_name ?? '',
             'headline' => $profile?->headline ?? '',
@@ -37,7 +57,7 @@ class PortfolioData
             'cv_file' => self::media($profile?->cv_file),
             'social_links' => array_merge(
                 ['LinkedIn' => '', 'GitHub' => ''],
-                $profile?->social_links ?? [],
+                $socialLinks,
             ),
         ];
     }
@@ -191,6 +211,11 @@ class PortfolioData
             'education' => [
                 'degree' => $education?->degree ?: ($education?->major ?? ''),
                 'school' => $education?->institution ?? '',
+                'logo' => $education?->logo ? self::media($education->logo) : null,
+                'major' => $education?->major ?? '',
+                'faculty' => $education?->faculty ?? '',
+                'gpa' => $education?->gpa !== null ? (float) $education->gpa : null,
+                'location' => $education?->location ?? '',
                 'period' => self::period($education?->start_date, $education?->end_date),
                 'coursework' => $education?->achievements ?? [],
                 'activities' => AdminInput::lines($education?->description),
